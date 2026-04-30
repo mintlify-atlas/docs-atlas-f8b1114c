@@ -1,0 +1,40 @@
+{
+  "projectType": "saas",
+  "projectName": "Activos",
+  "projectDescription": "A React web application for managing and photographing physical IT assets (racks, servers, UPS units) across point-of-sale locations for Crepes y Waffles.",
+  "theme": "almond",
+  "primaryColor": "#462e24",
+  "lightColor": "#FDF8F1",
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "quickstart"]
+      },
+      {
+        "group": "Using Activos",
+        "pages": ["guides/selecting-pdv", "guides/managing-assets", "guides/uploading-photos", "guides/notes"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["reference/asset-types", "reference/api-backend", "reference/configuration"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Point-of-sale (PDV) selector with searchable dropdown",
+    "Asset grid displaying status of all required IT assets per PDV",
+    "Photo upload and preview for each asset",
+    "Notes/description field per asset record",
+    "Create and update asset records via REST API",
+    "Real-time notifications for save/error states",
+    "Responsive layout for mobile and desktop use"
+  ],
+  "publicApiSurface": [
+    "GET /api/pdv-ips?populate[fototecas][populate][0]=foto — Fetch all PDVs with asset photo records",
+    "POST /api/upload — Upload a photo file, returns file ID",
+    "POST /api/fototecas — Create a new asset record (activo, notas, pdv_ip, foto)",
+    "PUT /api/fototecas/:id — Update an existing asset record"
+  ]
+}

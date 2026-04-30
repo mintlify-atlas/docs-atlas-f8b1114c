@@ -1,0 +1,57 @@
+---
+title: "Crear y actualizar los registros de activos en un PDV"
+description: "Consulta, crea y actualiza los registros de los cinco tipos de equipos requeridos en cada punto de venta de Crepes y Waffles con Activos."
+---
+
+Después de seleccionar un PDV, la aplicación muestra una cuadrícula con cinco tarjetas de activos: una por cada tipo de equipo requerido en todas las ubicaciones. Los tipos de activos son **RACK**, **SERVIDOR**, **UPS**, **TACOS REGULADOS** y **TRANSFERENCIA**. Desde esta cuadrícula puedes ver el estado de cada activo, crear nuevos registros o actualizar los existentes.
+
+## Leer el estado de la cuadrícula
+
+La cuadrícula te da una vista rápida de cuáles equipos ya están registrados y cuáles aún no tienen información:
+
+- **Tarjetas con foto**: el equipo tiene un registro guardado. Al pasar el cursor encima, el borde de la tarjeta se oscurece para indicar que es interactiva.
+- **Tarjetas grises con ícono "+"**: todavía no existe ningún registro para ese activo en este PDV. Haz clic para agregar uno.
+- **Notas visibles**: cuando un registro tiene texto en el campo de notas, las primeras líneas aparecen debajo de la foto en la tarjeta.
+
+## Crear un nuevo registro
+
+Cuando una tarjeta aparece gris y sin foto, significa que ese tipo de equipo aún no tiene un registro en el PDV seleccionado.
+
+<Steps>
+  <Step title="Haz clic en la tarjeta gris">
+    Haz clic en la tarjeta del activo que quieres registrar. Se abrirá el modal de edición con el formulario vacío.
+  </Step>
+  <Step title="Sube una foto">
+    Haz clic en el área gris de la foto (con el ícono "+") para abrir el selector de archivos de tu dispositivo. Selecciona una imagen del equipo. La vista previa aparecerá de inmediato.
+  </Step>
+  <Step title="Agrega notas">
+    Escribe información relevante del equipo en el campo de texto: marca, modelo, número de serie, estado físico u otros datos útiles.
+  </Step>
+  <Step title="Guarda el registro">
+    Haz clic en **Guardar**. La foto se sube al servidor y el registro queda guardado. La tarjeta en la cuadrícula se actualiza para mostrar la foto.
+  </Step>
+</Steps>
+
+<Warning>
+  Al crear un registro por primera vez, tanto la foto como las notas son obligatorias. No podrás guardar si alguno de los dos campos está vacío.
+</Warning>
+
+## Actualizar un registro existente
+
+Cuando una tarjeta ya tiene una foto, puedes hacer clic en ella para editar la información guardada.
+
+<Steps>
+  <Step title="Haz clic en la tarjeta con foto">
+    Se abrirá el modal con el formulario pre-llenado: la foto actual aparece en el área de imagen y las notas anteriores aparecen en el campo de texto.
+  </Step>
+  <Step title="Realiza los cambios necesarios">
+    Edita el texto de las notas o selecciona una nueva foto. Si no haces clic en el área de imagen, la foto existente se conserva sin cambios.
+  </Step>
+  <Step title="Guarda los cambios">
+    Haz clic en **Actualizar**. Los cambios se guardan y la cuadrícula se refresca automáticamente.
+  </Step>
+</Steps>
+
+<Warning>
+  La aplicación no tiene función de eliminar registros. Si necesitas corregir un activo registrado incorrectamente, ábrelo y actualízalo con la información correcta.
+</Warning>

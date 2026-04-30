@@ -1,81 +1,71 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Primeros pasos: registra tu primer activo en Activos"
+description: "Aprende a seleccionar un PDV, explorar la cuadrícula de activos y guardar tu primer registro fotográfico en menos de cinco minutos."
 ---
 
-## Get started in three steps
+En esta guía vas a completar tu primer registro de activo desde cero. El proceso completo —seleccionar un PDV, abrir la tarjeta de un equipo, subir una foto y guardar las notas— toma menos de cinco minutos. No necesitas configuración previa ni cuenta especial: solo acceso a la aplicación desde tu navegador.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Abre Activos en tu navegador">
+    Navega a la URL de la aplicación que te proporcionó tu coordinador de TI. Activos funciona en escritorio y en dispositivos móviles, así que puedes usarla desde tu laptop, tableta o celular mientras estás en el PDV.
 
-### Step 1: Set up your local environment
+    Al cargar, la aplicación consulta automáticamente el listado de PDVs disponibles y selecciona el primero de la lista. Verás el nombre del PDV activo en el encabezado de la página.
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Selecciona el PDV que vas a auditar">
+    Haz clic sobre el nombre del PDV en el encabezado. Se desplegará un menú con un campo de búsqueda. Escribe parte del nombre del punto de venta (por ejemplo, `Ibis`) para filtrar la lista y haz clic sobre el nombre del PDV que necesitas auditar.
 
-### Step 2: Deploy your changes
+    Debajo del nombre verás la dirección IP del PDV, por ejemplo:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```text
+    IP: 192.168.1.45
+    ```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    Confirma que la IP corresponde al equipo que tienes frente a ti antes de continuar.
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Explora la cuadrícula de activos">
+    Una vez seleccionado el PDV, verás una cuadrícula con cinco tarjetas, una por cada activo requerido:
 
-### Step 3: Go live
+    - **RACK**
+    - **SERVIDOR**
+    - **UPS**
+    - **TACOS REGULADOS**
+    - **TRANSFERENCIA**
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    Las tarjetas de color gris con un ícono de **+** indican activos sin registro todavía. Las tarjetas con imagen muestran el registro fotográfico guardado más reciente junto con las notas del equipo.
+  </Step>
 
-## Next steps
+  <Step title="Registra tu primer activo">
+    Haz clic sobre una tarjeta gris (sin registro) para abrir el modal de edición. Dentro del modal:
 
-Now that you have your docs running, explore these key features:
+    1. Haz clic en el área de la foto (el recuadro con el ícono de **+**) para seleccionar una imagen desde tu dispositivo. La vista previa aparece de inmediato.
+    2. Escribe las notas del equipo en el campo de texto. Incluye marca, modelo y estado físico, por ejemplo:
 
-<CardGroup cols={2}>
+       ```text
+       Dell PowerEdge R640, estado óptimo. Sin daños visibles.
+       ```
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    3. Haz clic en **Guardar** para enviar el registro al servidor.
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    Si editas un registro existente, el botón mostrará **Actualizar** en lugar de **Guardar**. Para descartar los cambios, haz clic en **Cancelar**.
+  </Step>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+  <Step title="Verifica el registro guardado">
+    Después de guardar, el modal se cierra automáticamente y la tarjeta del activo muestra la foto que subiste junto con las notas que escribiste. En la parte superior de la pantalla aparece una notificación verde que confirma:
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    ```text
+    Guardado
+    ```
 
-</CardGroup>
+    La notificación desaparece sola después de cinco segundos. El registro queda vinculado permanentemente al PDV y estará disponible en cada visita futura.
+  </Step>
+</Steps>
+
+<Tip>
+  Antes de pasar al siguiente PDV, fotografía los cinco activos requeridos: RACK, SERVIDOR, UPS, TACOS REGULADOS y TRANSFERENCIA. Un inventario completo facilita el diagnóstico remoto y evita visitas adicionales al punto de venta.
+</Tip>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  Si ves el mensaje "Error al conectar con el servidor", verifica tu conexión a internet e inténtalo de nuevo. La aplicación necesita acceso a la red para cargar los PDVs y guardar los registros.
 </Note>

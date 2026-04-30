@@ -1,0 +1,56 @@
+---
+title: "Referencia de los cinco tipos de activo de infraestructura"
+description: "Descripción de los cinco equipos TI que Activos registra en cada PDV: RACK, SERVIDOR, UPS, TACOS REGULADOS y TRANSFERENCIA, con sus IDs de sistema."
+---
+
+La aplicación Activos gestiona exactamente cinco tipos de equipos de TI por cada punto de venta (PDV). Estos tipos están definidos directamente en el código fuente (`src/App.jsx`) dentro del arreglo `REQUIRED_ASSETS` y no pueden modificarse desde la interfaz de usuario. Cada PDV debe tener registrado un activo de cada tipo para considerarse completamente documentado.
+
+## Tabla de referencia rápida
+
+| ID en sistema | Nombre mostrado | Descripción breve |
+|---|---|---|
+| RACK | RACK | Gabinete físico que aloja los equipos |
+| SERVIDOR | SERVIDOR | Servidor principal del PDV |
+| UPS | UPS | Sistema de alimentación ininterrumpida |
+| TACOS_REGULADOS | TACOS REGULADOS | Tomas de corriente reguladas |
+| TRANSFERENCIA | TRANSFERENCIA | Equipo de transferencia automática |
+
+## Descripción de cada tipo de activo
+
+Los siguientes acordeones describen en detalle el propósito y el contexto operativo de cada tipo de activo registrado en Activos.
+
+<AccordionGroup>
+  <Accordion title="RACK — Gabinete físico de equipos">
+    El **RACK** es el gabinete o armario metálico normalizado (generalmente de 19 pulgadas) que aloja físicamente todos los demás equipos del PDV: servidor, UPS, switches de red, paneles de parcheo y demás componentes. Su correcta documentación fotográfica permite verificar el orden del cableado, el espacio disponible y el estado general de la infraestructura física en cada local.
+
+    Al registrar este activo se recomienda incluir en las notas la marca, el número de unidades (U) del gabinete y si cuenta con cerradura o panel frontal.
+  </Accordion>
+
+  <Accordion title="SERVIDOR — Servidor principal del PDV">
+    El **SERVIDOR** es la unidad de cómputo central que ejecuta el software de punto de venta y gestiona las transacciones del local. Habitualmente corresponde a un servidor en formato rack, como el Dell PowerEdge, aunque el modelo específico varía según la ubicación.
+
+    En las notas del registro se debe incluir la marca, el modelo, el número de serie y cualquier observación sobre el estado físico o la capacidad del equipo (RAM, almacenamiento, etc.).
+  </Accordion>
+
+  <Accordion title="UPS — Sistema de alimentación ininterrumpida">
+    El **UPS** (_Uninterruptible Power Supply_) protege los equipos del PDV ante cortes de energía eléctrica, fluctuaciones de voltaje y transitorios. Proporciona energía de respaldo durante el tiempo suficiente para apagar los sistemas de forma segura o para que el generador de emergencia entre en funcionamiento.
+
+    Al documentar este activo se recomienda registrar la capacidad en VA/W, la marca y el modelo, así como la fecha de la última revisión de las baterías.
+  </Accordion>
+
+  <Accordion title="TACOS REGULADOS — Tomas de corriente reguladas">
+    Los **TACOS REGULADOS** son regletas o unidades de distribución de energía (PDU) que filtran el ruido eléctrico y estabilizan el voltaje suministrado a los equipos conectados. A diferencia de una regleta común, los tacos regulados incorporan supresores de picos y, en algunos casos, reguladores de voltaje.
+
+    En las notas conviene indicar la cantidad de tomas disponibles, la marca, el modelo y los equipos que tienen conectados.
+  </Accordion>
+
+  <Accordion title="TRANSFERENCIA — Equipo de transferencia automática">
+    El equipo de **TRANSFERENCIA** (interruptor de transferencia automática, ATS) conmuta la alimentación eléctrica entre la red comercial y la fuente de respaldo (generador o banco de baterías) de forma automática cuando detecta una falla en el suministro principal. Garantiza la continuidad operativa del PDV sin intervención manual.
+
+    Se recomienda documentar la marca, el modelo, la capacidad en amperios y el estado de los contactos o indicadores de operación.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Al consultar la API directamente, el campo `activo` de los registros de fototeca utiliza el **ID en sistema** tal como aparece en la tabla anterior: `RACK`, `SERVIDOR`, `UPS`, `TACOS_REGULADOS` o `TRANSFERENCIA`. Por ejemplo, un registro de tipo TACOS REGULADOS tendrá `"activo": "TACOS_REGULADOS"`. Tenga en cuenta que el ID usa guion bajo (`_`) mientras que el nombre mostrado en la interfaz usa espacio.
+</Note>

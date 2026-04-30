@@ -1,0 +1,208 @@
+---
+title: "Endpoints REST del backend: PDVs, fotos y fototecas"
+description: "Documentación de los cuatro endpoints REST que consume la aplicación Activos para leer PDVs, subir fotos y gestionar registros de fototeca."
+---
+
+La aplicación Activos consume una API REST alojada en `macfer.crepesywaffles.com`. Todos los endpoints usan el esquema HTTPS y devuelven o reciben datos en formato JSON, salvo el endpoint de carga de archivos que utiliza `multipart/form-data`. A continuación se describen los cuatro endpoints utilizados por la aplicación.
+
+<Warning>
+  Los endpoints documentados en esta página no requieren encabezados de autenticación en la implementación actual. La aplicación los llama directamente desde el navegador sin tokens ni credenciales. Tenga esto en cuenta al exponer o auditar el backend.
+</Warning>
+
+---
+
+## GET /api/pdv-ips
+
+Obtiene todos los PDVs registrados con sus activos y fotos anidadas. Este es el endpoint principal de carga inicial de la aplicación.
+
+### Parámetros de consulta
+
+<ParamField query="populate[fototecas][populate][0]" type="string" required>
+  Valor: `foto`. Indica a la API que incluya los registros de fototeca asociados a cada PDV y, dentro de cada fototeca, el objeto de imagen (`foto`) con su URL.
+</ParamField>
+
+### Respuesta
+
+<ResponseField name="data" type="array">
+  Lista de objetos PDV.
+  <Expandable title="propiedades de cada PDV">
+    <ResponseField name="id" type="number">
+      Identificador numérico único del PDV en la base de datos.
+    </ResponseField>
+    <ResponseField name="attributes" type="object">
+      <Expandable title="propiedades">
+        <ResponseField name="pdv" type="string">
+          Nombre del punto de venta (por ejemplo, `"Heladería Ibis"`).
+        </ResponseField>
+        <ResponseField name="ip" type="string">
+          Dirección IP del PDV en la red interna (por ejemplo, `"192.168.1.10"`).
+        </ResponseField>
+        <ResponseField name="fototecas" type="object">
+          <Expandable title="propiedades">
+            <ResponseField name="data" type="array">
+              Lista de registros de activos fotografiados para este PDV.
+              <Expandable title="propiedades de cada registro">
+                <ResponseField name="id" type="number">
+                  Identificador único del registro de fototeca.
+                </ResponseField>
+                <ResponseField name="attributes" type="object">
+                  <Expandable title="propiedades">
+                    <ResponseField name="activo" type="string">
+                      Tipo de activo. Uno de: `RACK`, `SERVIDOR`, `UPS`, `TACOS_REGULADOS`, `TRANSFERENCIA`.
+                    </ResponseField>
+                    <ResponseField name="notas" type="string">
+                      Notas del técnico sobre el activo (marca, modelo, estado, etc.).
+                    </ResponseField>
+                    <ResponseField name="foto" type="object">
+                      <Expandable title="propiedades">
+                        <ResponseField name="data" type="object">
+                          <Expandable title="propiedades">
+                            <ResponseField name="attributes" type="object">
+                              <Expandable title="propiedades">
+                                <ResponseField name="url" type="string">
+                                  URL relativa o absoluta de la imagen subida. Úsela para mostrar la foto del activo.
+                                </ResponseField>
+                              </Expandable>
+                            </ResponseField>
+                          </Expandable>
+                        </ResponseField>
+                      </Expandable>
+                    </ResponseField>
+                  </Expandable>
+                </ResponseField>
+              </Expandable>
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Ejemplo
+
+```bash
+curl "https://macfer.crepesywaffles.com/api/pdv-ips?populate[fototecas][populate][0]=foto"
+```
+
+---
+
+## POST /api/upload
+
+Sube un archivo de imagen al servidor de medios. Devuelve un arreglo con el objeto del archivo subido; use `[0].id` como identificador de la foto al crear o actualizar un registro de fototeca.
+
+### Cuerpo de la solicitud
+
+La solicitud debe enviarse como `multipart/form-data`.
+
+<ParamField body="files" type="binary" required>
+  Archivo de imagen a subir (JPEG, PNG, etc.). El campo debe llamarse exactamente `files`.
+</ParamField>
+
+### Respuesta
+
+La respuesta es un arreglo JSON. El elemento `[0].id` contiene el identificador numérico del archivo subido, que se usa como valor del campo `foto` al crear o actualizar registros en `/api/fototecas`.
+
+### Ejemplo
+
+```bash
+curl -X POST "https://macfer.crepesywaffles.com/api/upload" \
+  -F "files=@/ruta/a/foto.jpg"
+```
+
+---
+
+## POST /api/fototecas
+
+Crea un nuevo registro de activo para un PDV. Se utiliza cuando el activo aún no tiene registro previo en la base de datos.
+
+### Cuerpo de la solicitud (JSON)
+
+<ParamField body="data.activo" type="string" required>
+  Tipo de activo. Debe ser exactamente uno de los IDs definidos: `RACK`, `SERVIDOR`, `UPS`, `TACOS_REGULADOS` o `TRANSFERENCIA`.
+</ParamField>
+
+<ParamField body="data.notas" type="string" required>
+  Notas del técnico sobre el activo. Puede incluir marca, modelo, número de serie y estado físico.
+</ParamField>
+
+<ParamField body="data.pdv_ip" type="number" required>
+  ID numérico del PDV al que pertenece este registro. Corresponde al campo `id` devuelto por `/api/pdv-ips`.
+</ParamField>
+
+<ParamField body="data.foto" type="number">
+  ID del archivo de imagen obtenido de `/api/upload` (`[0].id`). Opcional: si se omite, el registro se crea sin foto.
+</ParamField>
+
+### Ejemplo de cuerpo
+
+```json
+{
+  "data": {
+    "activo": "SERVIDOR",
+    "notas": "Dell PowerEdge R640, estado óptimo",
+    "pdv_ip": 42,
+    "foto": 17
+  }
+}
+```
+
+### Ejemplo
+
+```bash
+curl -X POST "https://macfer.crepesywaffles.com/api/fototecas" \
+  -H "Content-Type: application/json" \
+  -d '{"data":{"activo":"SERVIDOR","notas":"Dell PowerEdge R640, estado óptimo","pdv_ip":42,"foto":17}}'
+```
+
+---
+
+## PUT /api/fototecas/:id
+
+Actualiza un registro de activo existente. Se utiliza cuando el activo ya tiene un registro previo y se desea editar las notas o reemplazar la foto.
+
+### Parámetros de ruta
+
+<ParamField path="id" type="number" required>
+  ID del registro de fototeca a actualizar. Corresponde al campo `id` dentro del arreglo `fototecas.data` devuelto por `/api/pdv-ips`.
+</ParamField>
+
+### Cuerpo de la solicitud (JSON)
+
+La estructura del cuerpo es idéntica a la de `POST /api/fototecas`.
+
+<ParamField body="data.activo" type="string" required>
+  Tipo de activo. Debe coincidir con el tipo original del registro.
+</ParamField>
+
+<ParamField body="data.notas" type="string" required>
+  Notas actualizadas del técnico.
+</ParamField>
+
+<ParamField body="data.pdv_ip" type="number" required>
+  ID del PDV al que pertenece el registro.
+</ParamField>
+
+<ParamField body="data.foto" type="number">
+  Nuevo ID de imagen para reemplazar la foto existente. Si se omite, la foto almacenada previamente no se modifica.
+</ParamField>
+
+### Ejemplo de cuerpo
+
+```json
+{
+  "data": {
+    "activo": "SERVIDOR",
+    "notas": "Dell PowerEdge R640, batería reemplazada 2025-03",
+    "pdv_ip": 42
+  }
+}
+```
+
+### Ejemplo
+
+```bash
+curl -X PUT "https://macfer.crepesywaffles.com/api/fototecas/88" \
+  -H "Content-Type: application/json" \
+  -d '{"data":{"activo":"SERVIDOR","notas":"Dell PowerEdge R640, batería reemplazada 2025-03","pdv_ip":42}}'
+```

@@ -1,0 +1,58 @@
+---
+title: "Qué es Activos y para qué sirve en Crepes y Waffles"
+description: "Conoce Activos, la herramienta interna de Crepes y Waffles para auditar y fotografiar los equipos de TI instalados en cada punto de venta."
+---
+
+Activos es la herramienta interna de Crepes y Waffles para auditar y documentar el estado físico de los equipos de tecnología instalados en cada punto de venta (PDV). Con Activos puedes fotografiar cada equipo, registrar notas sobre su estado, marca y modelo, y mantener un inventario visual actualizado accesible desde cualquier navegador.
+
+<Note>
+  Activos es una herramienta de uso exclusivo para el personal interno de Crepes y Waffles. Si no eres parte del equipo de tecnología o soporte en campo, contacta a tu coordinador de TI antes de usar la aplicación.
+</Note>
+
+## Quién debe usar Activos
+
+Activos está diseñado para el personal de soporte de TI y los técnicos de campo que visitan los PDVs para realizar auditorías de infraestructura. Si tu trabajo implica alguna de las siguientes actividades, Activos es para ti:
+
+- Visitar puntos de venta para verificar el estado de los equipos instalados.
+- Fotografiar y documentar racks, servidores, UPS, tomas reguladas y equipos de transferencia.
+- Actualizar el inventario tecnológico después de cambios en la infraestructura de un PDV.
+- Consultar el estado más reciente de un equipo antes de una visita de mantenimiento.
+
+## Qué información gestiona
+
+Para cada PDV, Activos rastrea cinco activos de infraestructura requeridos. Cada activo tiene su propio registro con una foto y notas descriptivas:
+
+| Activo | Descripción |
+|---|---|
+| **RACK** | Gabinete donde se alojan los equipos de red y servidores. |
+| **SERVIDOR** | Equipo de cómputo central del punto de venta. |
+| **UPS** | Sistema de alimentación ininterrumpida que protege los equipos. |
+| **TACOS REGULADOS** | Tomas de corriente con protección de voltaje. |
+| **TRANSFERENCIA** | Equipo de transferencia de energía entre fuentes de alimentación. |
+
+Un activo sin registro aparece como una tarjeta vacía en la cuadrícula del PDV. Una vez que subes la foto y guardas las notas, la tarjeta muestra el registro completo en cada visita posterior.
+
+## Cómo se organiza la información
+
+Activos usa una jerarquía de tres niveles para estructurar toda la información:
+
+1. **PDV (punto de venta)**: la ubicación física, identificada por nombre e IP.
+2. **Activos requeridos**: los cinco tipos de equipo que se deben documentar en cada PDV.
+3. **Fototecas**: los registros individuales que vinculan un activo con su foto y sus notas dentro de un PDV específico.
+
+Cuando abres un PDV, la aplicación carga automáticamente todos los registros de fototecas asociados y los muestra en la cuadrícula de activos. Si creas o actualizas un registro, los cambios se sincronizan de inmediato con el servidor.
+
+<CardGroup cols={2}>
+  <Card title="Inicio rápido" icon="rocket" href="/quickstart">
+    Completa tu primer registro de activo en menos de cinco minutos.
+  </Card>
+  <Card title="Gestionar activos" icon="server" href="/guides/managing-assets">
+    Aprende a crear y actualizar registros de activos en cualquier PDV.
+  </Card>
+  <Card title="Subir fotos" icon="camera" href="/guides/uploading-photos">
+    Descubre cómo adjuntar imágenes a cada registro de activo.
+  </Card>
+  <Card title="Tipos de activo" icon="list-check" href="/reference/asset-types">
+    Consulta la referencia completa de los cinco tipos de activo requeridos.
+  </Card>
+</CardGroup>

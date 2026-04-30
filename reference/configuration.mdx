@@ -1,0 +1,91 @@
+---
+title: "Ejecutar y compilar la aplicación Activos localmente"
+description: "Guía para instalar dependencias, ejecutar el servidor de desarrollo, compilar para producción y configurar la URL del backend en la aplicación Activos."
+---
+
+Activos es una aplicación de página única (_SPA_) construida con **Vite** y **React**. Esta página documenta cómo ejecutarla en modo de desarrollo, compilarla para producción y ajustar su configuración antes del despliegue.
+
+## Requisitos
+
+Para trabajar con Activos localmente necesita tener instalados:
+
+- **Node.js 18** o superior
+- **npm** (incluido con Node.js)
+
+Puede verificar las versiones instaladas con:
+
+```bash
+node -v
+npm -v
+```
+
+## Instalar dependencias
+
+Desde la raíz del proyecto, instale todas las dependencias declaradas en `package.json`:
+
+```bash
+npm install
+```
+
+Esto descarga React, Vite, lucide-react y el resto de paquetes necesarios en la carpeta `node_modules/`.
+
+## Iniciar el servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+Vite inicia un servidor de desarrollo local, por defecto en el puerto **5173** (`http://localhost:5173`). El servidor incluye reemplazo de módulos en caliente (HMR), por lo que los cambios en el código fuente se reflejan en el navegador de forma inmediata sin necesidad de recargar la página manualmente.
+
+## Compilar para producción
+
+```bash
+npm run build
+```
+
+Este comando genera una carpeta `dist/` en la raíz del proyecto con todos los archivos estáticos optimizados (HTML, CSS y JavaScript minificado) listos para ser desplegados en cualquier servidor web o CDN.
+
+## Vista previa de la build
+
+```bash
+npm run preview
+```
+
+Sirve localmente los archivos de la carpeta `dist/` para que pueda verificar que la build de producción funciona correctamente antes de desplegarla. Útil para detectar diferencias de comportamiento entre el entorno de desarrollo y el de producción.
+
+## URL del backend
+
+La URL base de la API está codificada directamente en `src/App.jsx`:
+
+```javascript
+'https://macfer.crepesywaffles.com'
+```
+
+Para apuntar la aplicación a un backend diferente (por ejemplo, un entorno de pruebas), busque y reemplace esa cadena en `src/App.jsx`. La URL aparece en tres llamadas `fetch` dentro del mismo archivo.
+
+<Note>
+  Se recomienda migrar la URL del backend a una variable de entorno de Vite para facilitar su gestión entre entornos. Cree un archivo `.env` en la raíz del proyecto con:
+
+  ```ini
+  VITE_API_URL=https://macfer.crepesywaffles.com
+  ```
+
+  Luego reemplace las cadenas de URL en `src/App.jsx` por `import.meta.env.VITE_API_URL`. Vite inyecta automáticamente las variables con prefijo `VITE_` en el código del cliente durante la compilación.
+</Note>
+
+## Linting
+
+```bash
+npm run lint
+```
+
+Ejecuta ESLint usando la configuración definida en `eslint.config.js`. Se recomienda correr el linter antes de cada commit para mantener la consistencia del código.
+
+## Dependencias principales
+
+| Dependencia | Versión | Uso |
+|---|---|---|
+| react | ^19.2.5 | Framework de interfaz de usuario |
+| react-dom | ^19.2.5 | Renderizado del árbol de componentes en el DOM |
+| lucide-react | ^1.11.0 | Iconos vectoriales (Server, Battery, Zap, ArrowRightLeft, etc.) |
+| vite | ^8.0.10 | Bundler y servidor de desarrollo con HMR |
